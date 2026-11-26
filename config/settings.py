@@ -59,9 +59,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # packages
     'django_extensions',
     'debug_toolbar',
-    'django_simple_plausible',
+    'django_analytics_tags',
     # Our apps
     'soundboard'
 ]
@@ -156,5 +157,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 UNTRACKED_PATH = env.str('UNTRACKED_PATH', "")
 
-PLAUSIBLE_SITES = env("PLAUSIBLE_SITES", default=None)
-PLAUSIBLE_SCRIPT_URL = env("PLAUSIBLE_SCRIPT_URL", default=None)
+ANALYTICS = {
+    "PROVIDER": env.str("ANALYTICS_PROVIDER", ""),
+    "DOMAIN_ID": env.str("ANALYTICS_DOMAIN_ID", ""),
+    "SCRIPT_URL": env.str("ANALYTICS_SCRIPT_URL", ""),
+}
